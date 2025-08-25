@@ -1,0 +1,30 @@
+{
+  "name": "Reet Das Portfolio",
+  "description": "Modern AI Developer Portfolio - React + Node.js + Express + Tailwind",
+  "repository": "https://github.com/your-username/portfolio",
+  "keywords": ["portfolio", "react", "nodejs", "express", "tailwind", "ai"],
+  "image": "heroku/nodejs",
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "env": {
+    "NODE_ENV": "production",
+    "EMAIL_USER": {
+      "description": "Gmail email address for contact form"
+    },
+    "EMAIL_PASS": {
+      "description": "Gmail app password for SMTP"
+    },
+    "EMAIL_TO": {
+      "description": "Recipient email address"
+    }
+  }
+}

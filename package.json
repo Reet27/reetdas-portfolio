@@ -1,0 +1,27 @@
+{
+  "name": "reet-das-portfolio-fullstack",
+  "version": "1.0.0",
+  "description": "Modern AI Developer Portfolio - React + Node.js + Express + Tailwind",
+  "main": "server.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd backend && npm run dev",
+    "client": "cd frontend && npm start",
+    "build": "cd frontend && npm run build",
+    "install-all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "start": "cd backend && npm start"
+  },
+  "keywords": [
+    "portfolio",
+    "react",
+    "nodejs",
+    "express",
+    "tailwind",
+    "ai-developer"
+  ],
+  "author": "Reet Das",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

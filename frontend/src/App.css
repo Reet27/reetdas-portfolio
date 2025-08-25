@@ -1,0 +1,134 @@
+/* Custom fonts and global styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(139, 92, 246, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #A855F7, #60A5FA);
+}
+
+/* Glass effect utilities */
+@layer utilities {
+  .glass-panel {
+    @apply backdrop-blur-xl bg-gradient-to-br from-glass-bg to-transparent border border-glass-border shadow-glass transition-all duration-300;
+  }
+
+  .glass-panel:hover {
+    @apply border-primary-purple/30 shadow-glass-hover transform -translate-y-1;
+  }
+
+  .glass-btn {
+    @apply glass-panel px-6 py-3 font-accent font-semibold text-sm tracking-wider uppercase transition-all duration-300 cursor-pointer;
+  }
+
+  .glass-btn:hover {
+    @apply border-primary-purple shadow-glow transform -translate-y-1;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-purple via-primary-blue to-primary-cyan bg-clip-text text-transparent;
+  }
+
+  .gradient-text-animated {
+    @apply bg-gradient-to-r from-primary-purple via-primary-blue via-primary-cyan to-secondary-purple bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient-flow;
+  }
+
+  .section-padding {
+    @apply py-20 lg:py-32;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* Mobile menu animation */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.menu-enter {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.menu-exit {
+  animation: slideOutRight 0.3s ease-out;
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .glass-panel {
+    @apply bg-primary-purple/20 border-primary-purple;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    color: black !important;
+    background: white !important;
+  }
+}
